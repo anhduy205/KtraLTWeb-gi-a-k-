@@ -1,0 +1,85 @@
+@model CourseCatalogViewModel
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "Home";
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "Index";
+    var returnUrl = $"{Context.Request.Path}{Context.Request.QueryString}";
+    var isStudent = User.IsInRole(RoleNames.Student);
+    var isAdmin = User.IsInRole(RoleNames.Admin);
+}
+
+<section class="catalog-shell pb-5">
+    <div class="catalog-toolbar">
+        <div>
+            <span class="eyebrow">Tra cứu học phần</span>
+            <h2 class="section-title mb-1">Danh sách học phần</h2>
+            <p class="section-copy mb-0">Tìm kiếm theo tên, xem nhanh giảng viên và đăng ký học phần chỉ trong một thao tác.</p>
+        </div>
+        <form asp-controller="@currentController" asp-action="@currentAction" method="get" class="search-box">
+            <div class="search-box__inner">
+                <input asp-for="Search" class="form-control border-0 shadow-none" placeholder="Nhập tên học phần..." />
+                <button class="btn btn-dark px-4" type="submit">Tìm</button>
+            </div>
+        </form>
+    </div>
+
+    @if (!Model.Courses.Any())
+    {
+        <div class="empty-state">
+            <h3>Không tìm thấy học phần phù hợp</h3>
+            <p>Hãy thử từ khóa ngắn hơn, hoặc quay lại danh sách tổng hợp để xem tất cả học phần đang mở.</p>
+            <a class="btn btn-accent" asp-controller="@currentController" asp-action="@currentAction">Xem lại toàn bộ học phần</a>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var course in Model.Courses)
+            {
+                <div class="col-12 col-md-6 col-xl-4">
+                    <article class="course-card h-100">
+                        <div class="course-card__image-wrap">
+                            <img class="course-card__image" src="@course.ImageUrl" alt="@course.Name" />
+                            <span class="course-card__badge">@course.CategoryName</span>
+                        </div>
+                        <div class="course-card__body">
+                            <div class="course-card__meta">
+                                <span class="meta-pill">@course.Credits tín chỉ</span>
+                                <span class="meta-pill meta-pill--ghost">@course.Lecturer</span>
+                            </div>
+                            <h3 class="course-card__title">@course.Name</h3>
+                            <div class="course-card__actions">
+                                @if (isStudent)
+                                {
+                                    if (course.IsEnrolled)
+                                    {
+                                        <form asp-controller="Enrollments" asp-action="Cancel" asp-route-courseId="@course.Id" asp-route-returnUrl="@returnUrl" method="post">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-outline-danger w-100">Hủy đăng ký</button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <form asp-controller="Enrollments" asp-action="Create" asp-route-courseId="@course.Id" asp-route-returnUrl="@returnUrl" method="post">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-accent w-100">Đăng ký học phần</button>
+                                        </form>
+                                    }
+                                }
+                                else if (!User.Identity!.IsAuthenticated)
+                                {
+                                    <a class="btn btn-outline-dark w-100" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@returnUrl">Đăng nhập để đăng ký</a>
+                                }
+                                else if (isAdmin)
+                                {
+                                    <a class="btn btn-outline-dark w-100" asp-area="Admin" asp-controller="Courses" asp-action="Edit" asp-route-id="@course.Id">Quản lý học phần</a>
+                                }
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            }
+        </div>
+
+        <partial name="_Pager" model="Model" />
+    }
+</section>

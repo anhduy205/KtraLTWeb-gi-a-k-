@@ -1,0 +1,26 @@
+@model CourseFormViewModel
+@{
+    ViewData["Title"] = "Thêm học phần";
+}
+
+<section class="container py-5">
+    <div class="admin-header">
+        <span class="eyebrow">Tạo học phần</span>
+        <h1 class="section-title mb-2">Thêm học phần mới</h1>
+        <p class="section-copy mb-0">Nhập đầy đủ thông tin học phần để hiển thị trên hệ thống đăng ký.</p>
+    </div>
+
+    <form asp-action="Create" method="post" enctype="multipart/form-data" novalidate>
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+        <partial name="~/Views/Shared/_CourseForm.cshtml" model="Model" />
+        <div class="d-flex gap-3 mt-4 flex-wrap">
+            <button type="submit" class="btn btn-accent btn-lg">Lưu học phần</button>
+            <a class="btn btn-outline-dark btn-lg" asp-action="Index">Quay lại</a>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

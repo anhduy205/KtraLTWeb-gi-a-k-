@@ -1,0 +1,66 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Đăng nhập";
+}
+
+<section class="auth-section">
+    <div class="container">
+        <div class="auth-grid">
+            <div class="auth-copy">
+                <span class="eyebrow">Chào mừng trở lại</span>
+                <h1>Đăng nhập để bắt đầu đăng ký học phần.</h1>
+                <p>Sử dụng tên đăng nhập hoặc email để truy cập hệ thống. Nếu bạn chưa có tài khoản, bạn có thể đăng ký ngay trong vài giây.</p>
+            </div>
+            <div class="auth-card">
+                <form asp-action="Login" method="post" novalidate>
+                    @Html.AntiForgeryToken()
+                    <input asp-for="ReturnUrl" type="hidden" />
+                    <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+                    <div class="mb-3">
+                        <label asp-for="UserName" class="form-label"></label>
+                        <input asp-for="UserName" class="form-control form-control-lg" />
+                        <span asp-validation-for="UserName" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label"></label>
+                        <input asp-for="Password" class="form-control form-control-lg" />
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+                    <div class="form-check mb-4">
+                        <input asp-for="RememberMe" class="form-check-input" />
+                        <label asp-for="RememberMe" class="form-check-label"></label>
+                    </div>
+                    <button type="submit" class="btn btn-accent btn-lg w-100 mb-3">Đăng nhập</button>
+                </form>
+
+                <div class="divider"><span>hoặc</span></div>
+
+                @if (Model.ExternalProviders.Any())
+                {
+                    foreach (var provider in Model.ExternalProviders)
+                    {
+                        <form asp-action="ExternalLogin" method="post" class="d-grid mb-2">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="provider" value="@provider.Name" />
+                            <input type="hidden" name="returnUrl" value="@Model.ReturnUrl" />
+                            <button type="submit" class="btn btn-outline-dark btn-lg">Đăng nhập với @provider.DisplayName</button>
+                        </form>
+                    }
+                }
+                else
+                {
+                    <button type="button" class="btn btn-outline-secondary btn-lg w-100" disabled>Đăng nhập Google chưa được cấu hình</button>
+                }
+
+                <p class="auth-footer">
+                    Chưa có tài khoản?
+                    <a asp-action="Register" asp-route-returnUrl="@Model.ReturnUrl">Đăng ký ngay</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,10 @@
+<svg width="800" height="520" viewBox="0 0 800 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="520" rx="40" fill="#1B365D"/>
+  <path d="M0 350C96 280 181 251 254 262C340 275 403 353 506 358C616 363 704 296 800 228V520H0V350Z" fill="#FF7A18"/>
+  <rect x="94" y="92" width="288" height="306" rx="28" fill="#F8FAFC" fill-opacity="0.12"/>
+  <rect x="130" y="130" width="134" height="134" rx="28" fill="#FFF7ED"/>
+  <rect x="130" y="290" width="220" height="18" rx="9" fill="#C7DBEF"/>
+  <rect x="130" y="326" width="180" height="18" rx="9" fill="#C7DBEF"/>
+  <circle cx="604" cy="164" r="78" fill="#FFE0B2" fill-opacity="0.85"/>
+  <text x="430" y="390" fill="#FFF7ED" font-family="Arial, sans-serif" font-size="46" font-weight="700">UI Design</text>
+</svg>

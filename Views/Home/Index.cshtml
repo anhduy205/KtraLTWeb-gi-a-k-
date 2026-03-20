@@ -1,0 +1,45 @@
+@model CourseCatalogViewModel
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<section class="hero-section">
+    <div class="container">
+        <div class="hero-grid">
+            <div class="hero-copy">
+                <span class="eyebrow">Nền tảng đăng ký học phần</span>
+                <h1>Đăng ký học phần nhanh, rõ ràng và đẹp mắt hơn.</h1>
+                <p>Đại học Công Nghệ TP HCM giúp sinh viên tìm môn học, đăng ký trong vài giây và quản lý lịch học cá nhân trên cùng một giao diện hiện đại.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-accent btn-lg" asp-controller="Courses" asp-action="Index">Xem tất cả học phần</a>
+                    @if (!User.Identity!.IsAuthenticated)
+                    {
+                        <a class="btn btn-outline-dark btn-lg" asp-controller="Account" asp-action="Register">Tạo tài khoản sinh viên</a>
+                    }
+                    else if (User.IsInRole(RoleNames.Student))
+                    {
+                        <a class="btn btn-outline-dark btn-lg" asp-controller="MyCourses" asp-action="Index">Học phần của tôi</a>
+                    }
+                </div>
+            </div>
+            <div class="hero-panel">
+                <div class="hero-stat">
+                    <strong>@Model.TotalItems</strong>
+                    <span>Học phần đang mở</span>
+                </div>
+                <div class="hero-stat">
+                    <strong>SQL Server</strong>
+                    <span>EF Core + Identity</span>
+                </div>
+                <div class="hero-stat">
+                    <strong>Responsive</strong>
+                    <span>Bootstrap 5 + giao diện tùy biến</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <partial name="_CourseCatalog" model="Model" />
+</div>

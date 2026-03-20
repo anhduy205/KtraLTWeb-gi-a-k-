@@ -1,0 +1,54 @@
+@model IReadOnlyList<MyCourseViewModel>
+@{
+    ViewData["Title"] = "Học phần của tôi";
+    var returnUrl = $"{Context.Request.Path}{Context.Request.QueryString}";
+}
+
+<section class="subhero-section">
+    <div class="container">
+        <div class="subhero-card">
+            <span class="eyebrow">Khu vực sinh viên</span>
+            <h1 class="section-title mb-2">Học phần của tôi</h1>
+            <p class="section-copy mb-0">Theo dõi nhanh những môn học đã đăng ký và hủy đăng ký nếu cần điều chỉnh lịch học.</p>
+        </div>
+    </div>
+</section>
+
+<section class="container pb-5">
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+            <h2>Bạn chưa đăng ký học phần nào</h2>
+            <p>Hãy vào danh sách học phần để chọn môn học phù hợp với kế hoạch học tập của bạn.</p>
+            <a class="btn btn-accent" asp-controller="Courses" asp-action="Index">Đi đến danh sách học phần</a>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var course in Model)
+            {
+                <div class="col-12 col-md-6 col-xl-4">
+                    <article class="course-card h-100">
+                        <div class="course-card__image-wrap">
+                            <img class="course-card__image" src="@course.ImageUrl" alt="@course.Name" />
+                            <span class="course-card__badge">@course.CategoryName</span>
+                        </div>
+                        <div class="course-card__body">
+                            <div class="course-card__meta">
+                                <span class="meta-pill">@course.Credits tín chỉ</span>
+                                <span class="meta-pill meta-pill--ghost">@course.EnrollDate.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</span>
+                            </div>
+                            <h3 class="course-card__title">@course.Name</h3>
+                            <p class="section-copy small mb-3">Giảng viên: <strong>@course.Lecturer</strong></p>
+                            <form asp-controller="Enrollments" asp-action="Cancel" asp-route-courseId="@course.CourseId" asp-route-returnUrl="@returnUrl" method="post">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-outline-danger w-100">Hủy đăng ký</button>
+                            </form>
+                        </div>
+                    </article>
+                </div>
+            }
+        </div>
+    }
+</section>

@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36616.10 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KtraLTWeb giữa kỳ", "KtraLTWeb giữa kỳ.csproj", "{256804D9-32EB-474C-B22C-33A918FC9B8B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{256804D9-32EB-474C-B22C-33A918FC9B8B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{256804D9-32EB-474C-B22C-33A918FC9B8B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{256804D9-32EB-474C-B22C-33A918FC9B8B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{256804D9-32EB-474C-B22C-33A918FC9B8B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {EFCD2A47-23B0-4193-9A7B-6521D9405D38}
+	EndGlobalSection
+EndGlobal

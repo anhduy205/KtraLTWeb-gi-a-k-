@@ -1,0 +1,57 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Đăng ký";
+}
+
+<section class="auth-section">
+    <div class="container">
+        <div class="auth-grid">
+            <div class="auth-copy">
+                <span class="eyebrow">Tạo tài khoản</span>
+                <h1>Tạo tài khoản sinh viên trong một phút.</h1>
+                <p>Sau khi đăng ký, hệ thống sẽ tự động gán vai trò STUDENT để bạn có thể đăng ký và quản lý học phần của mình ngay lập tức.</p>
+                <div class="auth-copy__card">
+                    <strong>Yêu cầu cơ bản:</strong>
+                    <span>Cần tên đăng nhập, email hợp lệ và mật khẩu tối thiểu 6 ký tự.</span>
+                </div>
+            </div>
+            <div class="auth-card">
+                <form asp-action="Register" method="post" novalidate>
+                    @Html.AntiForgeryToken()
+                    <input asp-for="ReturnUrl" type="hidden" />
+                    <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+                    <div class="mb-3">
+                        <label asp-for="UserName" class="form-label"></label>
+                        <input asp-for="UserName" class="form-control form-control-lg" />
+                        <span asp-validation-for="UserName" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label"></label>
+                        <input asp-for="Email" class="form-control form-control-lg" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label"></label>
+                        <input asp-for="Password" class="form-control form-control-lg" />
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-4">
+                        <label asp-for="ConfirmPassword" class="form-label"></label>
+                        <input asp-for="ConfirmPassword" class="form-control form-control-lg" />
+                        <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                    </div>
+                    <button type="submit" class="btn btn-accent btn-lg w-100">Tạo tài khoản</button>
+                </form>
+
+                <p class="auth-footer">
+                    Đã có tài khoản?
+                    <a asp-action="Login" asp-route-returnUrl="@Model.ReturnUrl">Đăng nhập ngay</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

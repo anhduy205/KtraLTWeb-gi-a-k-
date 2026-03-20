@@ -1,0 +1,50 @@
+@model CourseFormViewModel
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="admin-card">
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control form-control-lg" />
+                <span asp-validation-for="Name" class="text-danger small"></span>
+            </div>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label asp-for="Credits" class="form-label"></label>
+                    <input asp-for="Credits" class="form-control form-control-lg" />
+                    <span asp-validation-for="Credits" class="text-danger small"></span>
+                </div>
+                <div class="col-md-8">
+                    <label asp-for="Lecturer" class="form-label"></label>
+                    <input asp-for="Lecturer" class="form-control form-control-lg" />
+                    <span asp-validation-for="Lecturer" class="text-danger small"></span>
+                </div>
+            </div>
+            <div class="mt-3">
+                <label asp-for="CategoryId" class="form-label"></label>
+                <select asp-for="CategoryId" asp-items="Model.Categories" class="form-select form-select-lg">
+                    <option value="">-- Chọn danh mục --</option>
+                </select>
+                <span asp-validation-for="CategoryId" class="text-danger small"></span>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="admin-card h-100">
+            <div class="mb-3">
+                <label asp-for="ImageUrl" class="form-label"></label>
+                <input asp-for="ImageUrl" class="form-control" placeholder="https://..." />
+                <span asp-validation-for="ImageUrl" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="ImageFile" class="form-label"></label>
+                <input asp-for="ImageFile" class="form-control" accept=".jpg,.jpeg,.png,.webp,.gif,.svg" />
+                <span asp-validation-for="ImageFile" class="text-danger small"></span>
+            </div>
+            <div class="preview-card">
+                <span class="eyebrow">Xem trước</span>
+                <img src="@(string.IsNullOrWhiteSpace(Model.ExistingImage) ? "/images/courses/course-01.svg" : Model.ExistingImage)" alt="Xem trước" class="preview-card__image" />
+            </div>
+        </div>
+    </div>
+</div>

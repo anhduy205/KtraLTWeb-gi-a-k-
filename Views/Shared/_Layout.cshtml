@@ -1,0 +1,108 @@
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+@{
+    var isSignedIn = SignInManager.IsSignedIn(User);
+    var userName = isSignedIn ? UserManager.GetUserName(User) : null;
+    var isAdmin = User.IsInRole(RoleNames.Admin);
+    var isStudent = User.IsInRole(RoleNames.Student);
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Đại học Công Nghệ TP HCM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="page-shell">
+        <header class="site-header">
+            <nav class="navbar navbar-expand-lg navbar-dark">
+                <div class="container py-2">
+                    <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                        <span class="brand-mark">HCM</span>
+                        <span>Đại học Công Nghệ TP HCM</span>
+                    </a>
+                    <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Chuyển hướng">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="mainNav">
+                        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Home" asp-action="Index">Trang chủ</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Courses" asp-action="Index">Học phần</a>
+                            </li>
+                            @if (isStudent)
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="MyCourses" asp-action="Index">Học phần của tôi</a>
+                                </li>
+                            }
+                            @if (isAdmin)
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="Admin" asp-controller="Courses" asp-action="Index">Quản trị</a>
+                                </li>
+                            }
+                        </ul>
+
+                        <div class="nav-account ms-lg-4 mt-3 mt-lg-0">
+                            @if (isSignedIn)
+                            {
+                                <div class="d-flex align-items-center gap-3 flex-wrap">
+                                    <div class="user-chip">
+                                        <span class="user-chip__label">Xin chào</span>
+                                        <strong>@userName</strong>
+                                    </div>
+                                    <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-outline-light btn-sm px-3">Đăng xuất</button>
+                                    </form>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="d-flex gap-2 flex-wrap">
+                                    <a class="btn btn-outline-light btn-sm px-3" asp-controller="Account" asp-action="Login">Đăng nhập</a>
+                                    <a class="btn btn-accent btn-sm px-3" asp-controller="Account" asp-action="Register">Đăng ký</a>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <div class="container">
+                <partial name="_FlashMessage" />
+            </div>
+            @RenderBody()
+        </main>
+
+        <footer class="site-footer">
+            <div class="container d-flex flex-column flex-lg-row justify-content-between gap-3 align-items-lg-center">
+                <div>
+                    <h6 class="footer-title">Đại học Công Nghệ TP HCM</h6>
+                    <p class="footer-copy mb-0">Hệ thống đăng ký học phần với ASP.NET Core MVC, Identity và EF Core SQL Server.</p>
+                </div>
+                <div class="footer-links">
+                    <a asp-controller="Home" asp-action="Privacy">Thông tin hệ thống</a>
+                    <a asp-controller="Courses" asp-action="Index">Danh sách học phần</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

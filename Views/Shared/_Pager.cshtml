@@ -1,0 +1,25 @@
+@model CourseCatalogViewModel
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "Home";
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "Index";
+}
+
+@if (Model.TotalPages > 1)
+{
+    <nav class="pager-wrap" aria-label="Phân trang học phần">
+        <ul class="pagination pagination-lg justify-content-center">
+            <li class="page-item @(Model.HasPreviousPage ? string.Empty : "disabled")">
+                <a class="page-link" asp-controller="@currentController" asp-action="@currentAction" asp-route-page="@(Model.CurrentPage - 1)" asp-route-search="@Model.Search">Trước</a>
+            </li>
+            @for (var pageNumber = 1; pageNumber <= Model.TotalPages; pageNumber++)
+            {
+                <li class="page-item @(pageNumber == Model.CurrentPage ? "active" : string.Empty)">
+                    <a class="page-link" asp-controller="@currentController" asp-action="@currentAction" asp-route-page="@pageNumber" asp-route-search="@Model.Search">@pageNumber</a>
+                </li>
+            }
+            <li class="page-item @(Model.HasNextPage ? string.Empty : "disabled")">
+                <a class="page-link" asp-controller="@currentController" asp-action="@currentAction" asp-route-page="@(Model.CurrentPage + 1)" asp-route-search="@Model.Search">Sau</a>
+            </li>
+        </ul>
+    </nav>
+}

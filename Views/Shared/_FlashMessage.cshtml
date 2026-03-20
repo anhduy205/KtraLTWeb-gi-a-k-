@@ -1,0 +1,14 @@
+@{
+    var statusMessage = TempData["StatusMessage"] as string;
+    var statusType = TempData["StatusType"] as string ?? "info";
+}
+
+@if (!string.IsNullOrWhiteSpace(statusMessage))
+{
+    <div class="pt-4">
+        <div class="alert alert-@statusType alert-dismissible fade show shadow-sm flash-alert" role="alert">
+            <span>@statusMessage</span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Dong"></button>
+        </div>
+    </div>
+}

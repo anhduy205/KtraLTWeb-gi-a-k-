@@ -1,0 +1,26 @@
+@model Course
+@{
+    ViewData["Title"] = "Xóa học phần";
+}
+
+<section class="container py-5">
+    <div class="admin-card">
+        <span class="eyebrow">Xác nhận xóa</span>
+        <h1 class="section-title mb-3">Bạn chắc chắn muốn xóa học phần này?</h1>
+        <div class="d-flex gap-4 flex-column flex-lg-row align-items-lg-center">
+            <img src="@Model.Image" alt="@Model.Name" class="admin-thumb admin-thumb--large" />
+            <div>
+                <h2 class="h3 mb-2">@Model.Name</h2>
+                <p class="mb-1"><strong>Danh mục:</strong> @Model.Category?.Name</p>
+                <p class="mb-1"><strong>Tín chỉ:</strong> @Model.Credits</p>
+                <p class="mb-3"><strong>Giảng viên:</strong> @Model.Lecturer</p>
+                <form asp-action="Delete" method="post" class="d-flex gap-3 flex-wrap">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Id" />
+                    <button type="submit" class="btn btn-danger btn-lg">Xác nhận xóa</button>
+                    <a class="btn btn-outline-dark btn-lg" asp-action="Index">Hủy</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>

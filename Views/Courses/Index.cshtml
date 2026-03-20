@@ -1,0 +1,18 @@
+@model CourseCatalogViewModel
+@{
+    ViewData["Title"] = "Danh sách học phần";
+}
+
+<section class="subhero-section">
+    <div class="container">
+        <div class="subhero-card">
+            <span class="eyebrow">Danh mục mở</span>
+            <h1 class="section-title mb-2">Tất cả học phần</h1>
+            <p class="section-copy mb-0">Có thể xem được bởi tất cả người dùng. Sinh viên sau khi đăng nhập có thể đăng ký hoặc hủy đăng ký ngay tại đây.</p>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <partial name="_CourseCatalog" model="Model" />
+</div>

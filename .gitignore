@@ -1,0 +1,14 @@
+bin/
+obj/
+.vs/
+build-verify/
+
+*.user
+*.suo
+*.dbmdl
+
+run-output.log
+run-error.log
+
+appsettings.*.local.json
+wwwroot/uploads/
